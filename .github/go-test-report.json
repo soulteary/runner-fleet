@@ -7,9 +7,9 @@
     "skipped": 0
   },
   "coverage": {
-    "covered_statements": 2188,
-    "total_statements": 2293,
-    "percentage": 95.42,
+    "covered_statements": 2195,
+    "total_statements": 2299,
+    "percentage": 95.48,
     "threshold": 95
   },
   "packages": [
@@ -18,7 +18,7 @@
       "status": "pass",
       "tests": 29,
       "failed": 0,
-      "coverage": 91.61
+      "coverage": 92.31
     },
     {
       "name": "cmd/runner-manager",
@@ -46,7 +46,7 @@
       "status": "pass",
       "tests": 54,
       "failed": 0,
-      "coverage": 98.37
+      "coverage": 98.41
     },
     {
       "name": "internal/docsconsistency",
