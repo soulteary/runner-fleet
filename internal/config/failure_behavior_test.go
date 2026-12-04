@@ -87,3 +87,54 @@ func TestResourceSizeOverflowDoesNotBecomeAByteCount(t *testing.T) {
 		t.Fatal("overflowed byte count accepted")
 	}
 }
+
+func TestLoadRejectsInvalidRunnerInventory(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		items string
+		want  string
+	}{
+		{
+			name: "name collision after trimming",
+			items: `
+    - {name: shared, target_type: org, target: example}
+    - {name: " shared ", target_type: org, target: example}`,
+			want: "same name: shared",
+		},
+		{
+			name: "repository target with multiple slashes",
+			items: `
+    - {name: runner, target_type: repo, target: owner/repo/extra}`,
+			want: "target can contain only one /",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "config.yaml")
+			if err := os.WriteFile(path, []byte("runners:\n  items:"+tc.items+"\n"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			if cfg, err := Load(path); cfg != nil || err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("Load returned %v, %v; want invalid inventory error containing %q", cfg, err, tc.want)
+			}
+		})
+	}
+}
+
+func TestLoadAndSaveStopsBeforeMutatingMalformedFile(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.yaml")
+	original := []byte("runners: [")
+	if err := os.WriteFile(path, original, 0600); err != nil {
+		t.Fatal(err)
+	}
+	err := LoadAndSave(path, func(*Config) error {
+		t.Fatal("mutation called after failed configuration load")
+		return nil
+	})
+	if err == nil {
+		t.Fatal("malformed configuration accepted")
+	}
+	got, err := os.ReadFile(path)
+	if err != nil || !reflect.DeepEqual(got, original) {
+		t.Fatalf("malformed file changed: %q, %v", got, err)
+	}
+}
