@@ -209,6 +209,10 @@ func (r ResourceLimits) Validate() error {
 	if r.PidsLimit < -1 {
 		return fmt.Errorf("runners.resources.pids_limit must be a positive number, or -1 for unlimited, got %d", r.PidsLimit)
 	}
+	return r.validateSwapSize()
+}
+
+func (r ResourceLimits) validateSwapSize() error {
 	memory := strings.TrimSpace(r.Memory)
 	swap := strings.TrimSpace(r.MemorySwap)
 	if swap != "" && memory == "" {
@@ -402,9 +406,6 @@ func Load(path string) (*Config, error) {
 
 // Validate 校验配置：同名 Runner 冲突等
 func Validate(c *Config) error {
-	seen := make(map[string]bool)
-	seenContainerNames := make(map[string]string)
-	seenInstallPaths := make(map[string]string)
 	jobBackend := normalizeJobDockerBackend(c.Runners.JobDockerBackend)
 	if jobBackend == "" {
 		jobBackend = DefaultJobDockerBackend
@@ -445,39 +446,18 @@ func Validate(c *Config) error {
 			return fmt.Errorf("runners.volume_host_path must be set when container_mode=true and base_path=%s (the absolute path of the runners base directory on the host)", c.Runners.BasePath)
 		}
 	}
+	return validateRunnerInventory(c)
+}
+
+func validateRunnerInventory(c *Config) error {
+	seen := make(map[string]bool)
+	seenContainerNames := make(map[string]string)
+	seenInstallPaths := make(map[string]string)
 	for i, item := range c.Runners.Items {
+		if err := validateRunnerItem(i, item, c.Runners.ContainerMode); err != nil {
+			return err
+		}
 		name := strings.TrimSpace(item.Name)
-		path := strings.TrimSpace(item.Path)
-		targetType := strings.ToLower(strings.TrimSpace(item.TargetType))
-		target := strings.TrimSpace(item.Target)
-		if name == "" {
-			return fmt.Errorf("runners.items[%d].name cannot be empty", i)
-		}
-		if !IsSafeRunnerNameOrPath(name) {
-			return fmt.Errorf("runners.items[%d].name contains an illegal character (.. / \\\\ are not allowed): %s", i, name)
-		}
-		if path != "" && !IsSafeRunnerNameOrPath(path) {
-			return fmt.Errorf("runners.items[%d].path contains an illegal character (.. / \\\\ are not allowed): %s", i, path)
-		}
-		if err := ValidateTarget(targetType, target); err != nil {
-			return fmt.Errorf("runners.items[%d]: %w", i, err)
-		}
-		itemBackend := normalizeJobDockerBackend(item.JobDockerBackend)
-		itemImage := strings.TrimSpace(item.ContainerImage)
-		if itemBackend != "" && validator.ValidateEnumCaseInsensitive(itemBackend, JobDockerBackends) != nil {
-			return fmt.Errorf("runners.items[%d].job_docker_backend only supports %s, got %q",
-				i, strings.Join(JobDockerBackends, "/"), item.JobDockerBackend)
-		}
-		if !c.Runners.ContainerMode {
-			// 与 runners.volume_host_path 的处理一致：容器模式专属字段不允许在非容器模式下设置，
-			// 避免配置看起来生效、实际被忽略
-			if itemImage != "" {
-				return fmt.Errorf("runners.items[%d].container_image can only be set when container_mode=true", i)
-			}
-			if itemBackend != "" {
-				return fmt.Errorf("runners.items[%d].job_docker_backend can only be set when container_mode=true", i)
-			}
-		}
 		if seen[name] {
 			return fmt.Errorf("runners.items has two runners with the same name: %s", name)
 		}
@@ -494,6 +474,42 @@ func Validate(c *Config) error {
 				return fmt.Errorf("runners.items has a container name conflict after mapping: %s and %s both map to %s", existing, name, containerName)
 			}
 			seenContainerNames[containerName] = name
+		}
+	}
+	return nil
+}
+
+func validateRunnerItem(i int, item RunnerItem, containerMode bool) error {
+	name := strings.TrimSpace(item.Name)
+	path := strings.TrimSpace(item.Path)
+	targetType := strings.ToLower(strings.TrimSpace(item.TargetType))
+	target := strings.TrimSpace(item.Target)
+	if name == "" {
+		return fmt.Errorf("runners.items[%d].name cannot be empty", i)
+	}
+	if !IsSafeRunnerNameOrPath(name) {
+		return fmt.Errorf("runners.items[%d].name contains an illegal character (.. / \\\\ are not allowed): %s", i, name)
+	}
+	if path != "" && !IsSafeRunnerNameOrPath(path) {
+		return fmt.Errorf("runners.items[%d].path contains an illegal character (.. / \\\\ are not allowed): %s", i, path)
+	}
+	if err := ValidateTarget(targetType, target); err != nil {
+		return fmt.Errorf("runners.items[%d]: %w", i, err)
+	}
+	itemBackend := normalizeJobDockerBackend(item.JobDockerBackend)
+	itemImage := strings.TrimSpace(item.ContainerImage)
+	if itemBackend != "" && validator.ValidateEnumCaseInsensitive(itemBackend, JobDockerBackends) != nil {
+		return fmt.Errorf("runners.items[%d].job_docker_backend only supports %s, got %q",
+			i, strings.Join(JobDockerBackends, "/"), item.JobDockerBackend)
+	}
+	if !containerMode {
+		// 与 runners.volume_host_path 的处理一致：容器模式专属字段不允许在非容器模式下设置，
+		// 避免配置看起来生效、实际被忽略
+		if itemImage != "" {
+			return fmt.Errorf("runners.items[%d].container_image can only be set when container_mode=true", i)
+		}
+		if itemBackend != "" {
+			return fmt.Errorf("runners.items[%d].job_docker_backend can only be set when container_mode=true", i)
 		}
 	}
 	return nil
