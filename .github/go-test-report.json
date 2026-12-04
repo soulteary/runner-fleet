@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
   "tests": {
-    "total": 527,
-    "passed": 527,
+    "total": 529,
+    "passed": 529,
     "failed": 0,
     "skipped": 0
   },
   "coverage": {
-    "covered_statements": 2195,
+    "covered_statements": 2198,
     "total_statements": 2300,
-    "percentage": 95.43,
+    "percentage": 95.57,
     "threshold": 95
   },
   "packages": [
@@ -44,9 +44,9 @@
     {
       "name": "internal/config",
       "status": "pass",
-      "tests": 54,
+      "tests": 56,
       "failed": 0,
-      "coverage": 98.42
+      "coverage": 99.6
     },
     {
       "name": "internal/docsconsistency",
