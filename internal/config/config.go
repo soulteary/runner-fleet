@@ -367,7 +367,15 @@ func Load(path string) (*Config, error) {
 	if err := yaml.Unmarshal(data, &c); err != nil {
 		return nil, err
 	}
-	// 默认值
+	applyFileDefaults(&c)
+	applyEnvOverrides(&c)
+	if err := Validate(&c); err != nil {
+		return nil, err
+	}
+	return &c, nil
+}
+
+func applyFileDefaults(c *Config) {
 	c.Server.Addr = strings.TrimSpace(c.Server.Addr)
 	c.Runners.BasePath = strings.TrimSpace(c.Runners.BasePath)
 	if c.Server.Port == 0 {
@@ -397,11 +405,6 @@ func Load(path string) (*Config, error) {
 	if c.Runners.JobDockerBackend == DefaultJobDockerBackend && c.Runners.DindHost == "" {
 		c.Runners.DindHost = "runner-dind"
 	}
-	applyEnvOverrides(&c)
-	if err := Validate(&c); err != nil {
-		return nil, err
-	}
-	return &c, nil
 }
 
 // Validate 校验配置：同名 Runner 冲突等
