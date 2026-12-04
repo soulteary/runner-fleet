@@ -8,8 +8,8 @@
   },
   "coverage": {
     "covered_statements": 2195,
-    "total_statements": 2299,
-    "percentage": 95.48,
+    "total_statements": 2300,
+    "percentage": 95.43,
     "threshold": 95
   },
   "packages": [
@@ -46,7 +46,7 @@
       "status": "pass",
       "tests": 54,
       "failed": 0,
-      "coverage": 98.41
+      "coverage": 98.42
     },
     {
       "name": "internal/docsconsistency",
@@ -74,7 +74,7 @@
       "status": "pass",
       "tests": 168,
       "failed": 0,
-      "coverage": 95.77
+      "coverage": 95.64
     },
     {
       "name": "internal/runnerproc",

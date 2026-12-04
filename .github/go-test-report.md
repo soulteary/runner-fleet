@@ -8,7 +8,7 @@
 | Passed | 527 |
 | Failed | 0 |
 | Skipped | 0 |
-| Coverage | 95.48% |
+| Coverage | 95.43% |
 | Threshold | 95.00% |
 
 ### Packages
@@ -19,10 +19,10 @@
 | cmd/runner-manager | pass | 81 | 0 | 91.94% |
 | internal/atomicfile | pass | 8 | 0 | 88.64% |
 | internal/childenv | pass | 10 | 0 | 100.00% |
-| internal/config | pass | 54 | 0 | 98.41% |
+| internal/config | pass | 54 | 0 | 98.42% |
 | internal/docsconsistency | pass | 14 | 0 | N/A |
 | internal/githubcheck | pass | 30 | 0 | 96.43% |
 | internal/handler | pass | 98 | 0 | 96.78% |
-| internal/runner | pass | 168 | 0 | 95.77% |
+| internal/runner | pass | 168 | 0 | 95.64% |
 | internal/runnerproc | pass | 15 | 0 | 81.82% |
 | internal/secrets | pass | 20 | 0 | 94.81% |
