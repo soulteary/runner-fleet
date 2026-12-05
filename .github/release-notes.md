@@ -1,19 +1,11 @@
-# runner-fleet v1.9.8
+# runner-fleet v1.9.9
 
-Release date: 2026-11-26 (Asia/Shanghai).
+Update the Go libraries used by the manager and runner for health checks, localization, structured logs, metrics and version reporting. The default runner image tag advances to v1.9.9.
 
-Rebuild Manager and Runner together with current kits and container dependencies. Keep the default Runner image and all active deployment examples on the same version. No API, credential format or persistent schema migration is introduced.
+- `github.com/soulteary/health-kit/v4`: `v4.0.10` to `v4.0.11`. <!-- version-check-ignore -->
+- `github.com/soulteary/i18n-kit/v4`: `v4.0.8` to `v4.0.9`. <!-- version-check-ignore -->
+- `github.com/soulteary/logger-kit/v3`: `v3.0.8` to `v3.0.9`. <!-- version-check-ignore -->
+- `github.com/soulteary/metrics-kit/v3`: `v3.0.8` to `v3.0.9`. <!-- version-check-ignore -->
+- `github.com/soulteary/version-kit/v4`: `v4.0.7` to `v4.0.8`. <!-- version-check-ignore -->
 
-## Kit dependencies
-
-- `github.com/soulteary/health-kit/v4`: `v4.0.9` → `v4.0.10`. <!-- version-check-ignore -->
-- `github.com/soulteary/metrics-kit/v3`: `v3.0.7` → `v3.0.8`. <!-- version-check-ignore -->
-- `github.com/soulteary/i18n-kit/v4`: `v4.0.7` → `v4.0.8`. <!-- version-check-ignore -->
-- `github.com/soulteary/logger-kit/v3`: `v3.0.7` → `v3.0.8`. <!-- version-check-ignore -->
-- `github.com/soulteary/version-kit/v4`: `v4.0.6` → `v4.0.7`. <!-- version-check-ignore -->
-
-## Upgrade and rollback
-
-Retain the previous exact program/image and back up configuration before rollout. Stop affected writers during replacement; validate the actual configured user path in staging. Restore the complete previous dependency lockfiles when rebuilding an older source version.
-
-Full changes: https://github.com/soulteary/runner-fleet/compare/v1.9.7...v1.9.8 <!-- version-check-ignore -->
+[Full changes](https://github.com/soulteary/runner-fleet/compare/v1.9.8...v1.9.9) <!-- version-check-ignore -->
