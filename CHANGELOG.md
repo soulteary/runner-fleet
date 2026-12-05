@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## v1.9.9 - 2026-12-05
+
+Update the Go libraries used by the manager and runner for health checks, localization, structured logs, metrics and version reporting. The default runner image tag advances to v1.9.9.
+
 ## [1.9.8] - 2026-11-26
 
 Rebuild Manager and Runner together with current kits and container dependencies. Keep the default Runner image and all active deployment examples on the same version. No API, credential format or persistent schema migration is introduced.
