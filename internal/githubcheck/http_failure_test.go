@@ -47,3 +47,19 @@ func TestAPIResponseAndPaginationFailures(t *testing.T) {
 		t.Fatal("404 sentinel identity lost")
 	}
 }
+
+func TestMalformedRepositorySkipsGitHubRequests(t *testing.T) {
+	requests := fakeAPI(t, func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusBadRequest) })
+	const target = "missing-repository-name"
+	public, err := repoVisibility(t.Context(), http.DefaultClient, tokenRef{}, target)
+	if err == nil || public != nil {
+		t.Fatalf("visibility of invalid target: public=%v err=%v", public, err)
+	}
+	runners, err := listRunners(t.Context(), http.DefaultClient, tokenRef{}, "repo", target)
+	if err == nil || runners != nil {
+		t.Fatalf("runners for invalid target: runners=%v err=%v", runners, err)
+	}
+	if len(*requests) != 0 {
+		t.Fatalf("invalid target sent requests: %v", *requests)
+	}
+}
