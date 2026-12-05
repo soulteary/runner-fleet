@@ -7,9 +7,9 @@
     "skipped": 0
   },
   "coverage": {
-    "covered_statements": 2198,
+    "covered_statements": 2200,
     "total_statements": 2300,
-    "percentage": 95.57,
+    "percentage": 95.65,
     "threshold": 95
   },
   "packages": [
@@ -18,7 +18,7 @@
       "status": "pass",
       "tests": 29,
       "failed": 0,
-      "coverage": 91.61
+      "coverage": 92.31
     },
     {
       "name": "cmd/runner-manager",
@@ -74,7 +74,7 @@
       "status": "pass",
       "tests": 168,
       "failed": 0,
-      "coverage": 95.64
+      "coverage": 95.77
     },
     {
       "name": "internal/runnerproc",
