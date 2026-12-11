@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.11] - 2026-12-12
+
+Build the Manager and Runner with Go 1.27.5. The default Runner image tag and deployment examples advance to v1.9.11.
+
 ## [1.9.10] - 2026-12-05
 
 Update the Go libraries used by the manager and runner for health checks, localization, structured logs, metrics and version reporting. The default runner image tag advances to v1.9.10. The v1.9.9 tag did not produce release artifacts.
@@ -542,7 +546,8 @@ Initial release.
 - Self-heal and structured probes (error type, check/fix commands) for troubleshooting.
 - Optional Basic Auth, optional PAT-based verification against GitHub's runner list, and a multi-language UI.
 
-[Unreleased]: https://github.com/soulteary/runner-fleet/compare/v1.9.10...HEAD
+[Unreleased]: https://github.com/soulteary/runner-fleet/compare/v1.9.11...HEAD
+[1.9.11]: https://github.com/soulteary/runner-fleet/compare/v1.9.10...v1.9.11
 [1.9.10]: https://github.com/soulteary/runner-fleet/compare/v1.9.8...v1.9.10
 [1.9.7]: https://github.com/soulteary/runner-fleet/compare/v1.9.6...v1.9.7
 [1.9.6]: https://github.com/soulteary/runner-fleet/compare/v1.9.5...v1.9.6
