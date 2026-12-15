@@ -1,5 +1,5 @@
-# runner-fleet v1.9.11
+# runner-fleet v1.9.12
 
-Build the Manager and Runner with Go 1.27.5. The default Runner image tag and deployment examples advance to v1.9.11.
+Refresh the shared Go libraries used by the Manager and Runner and advance the default Runner image tag and deployment examples to v1.9.12. No API, configuration, credential format or persistent schema migration is introduced.
 
-[Changes since v1.9.10](https://github.com/soulteary/runner-fleet/compare/v1.9.10...v1.9.11) <!-- version-check-ignore -->
+[Changes since v1.9.11](https://github.com/soulteary/runner-fleet/compare/v1.9.11...v1.9.12) <!-- version-check-ignore -->

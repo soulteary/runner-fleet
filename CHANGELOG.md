@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.12] - 2026-12-16
+
+Refresh the shared Go libraries used by the Manager and Runner. The default Runner image tag and deployment examples advance to v1.9.12. No API, configuration, credential format or persistent schema migration is introduced.
+
+- `github.com/soulteary/cli-kit`: `v1.9.4` → `v1.9.5`.
+- `github.com/soulteary/docker-kit`: `v1.0.3` → `v1.0.4`.
+- `github.com/soulteary/health-kit/v4`: `v4.0.11` → `v4.0.13`.
+- `github.com/soulteary/i18n-kit/v4`: `v4.0.9` → `v4.0.11`.
+- `github.com/soulteary/logger-kit/v3`: `v3.0.9` → `v3.0.11`.
+- `github.com/soulteary/metrics-kit/v3`: `v3.0.9` → `v3.0.11`.
+- `github.com/soulteary/preflight-kit`: `v1.0.3` → `v1.0.4`.
+- `github.com/soulteary/procfind-kit`: `v1.0.3` → `v1.0.4`.
+- `github.com/soulteary/secure-kit/v2`: `v2.1.5` → `v2.1.8`.
+- `github.com/soulteary/version-kit/v4`: `v4.0.8` → `v4.0.10`.
+
 ## [1.9.11] - 2026-12-12
 
 Build the Manager and Runner with Go 1.27.5. The default Runner image tag and deployment examples advance to v1.9.11.
@@ -546,7 +561,8 @@ Initial release.
 - Self-heal and structured probes (error type, check/fix commands) for troubleshooting.
 - Optional Basic Auth, optional PAT-based verification against GitHub's runner list, and a multi-language UI.
 
-[Unreleased]: https://github.com/soulteary/runner-fleet/compare/v1.9.11...HEAD
+[Unreleased]: https://github.com/soulteary/runner-fleet/compare/v1.9.12...HEAD
+[1.9.12]: https://github.com/soulteary/runner-fleet/compare/v1.9.11...v1.9.12
 [1.9.11]: https://github.com/soulteary/runner-fleet/compare/v1.9.10...v1.9.11
 [1.9.10]: https://github.com/soulteary/runner-fleet/compare/v1.9.8...v1.9.10
 [1.9.7]: https://github.com/soulteary/runner-fleet/compare/v1.9.6...v1.9.7
