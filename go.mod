@@ -4,16 +4,16 @@ go 1.27.5
 
 require (
 	github.com/labstack/echo/v4 v4.16.6
-	github.com/soulteary/cli-kit v1.9.5
-	github.com/soulteary/docker-kit v1.0.4
-	github.com/soulteary/health-kit/v4 v4.0.13
-	github.com/soulteary/i18n-kit/v4 v4.0.11
-	github.com/soulteary/logger-kit/v3 v3.0.11
-	github.com/soulteary/metrics-kit/v3 v3.0.11
-	github.com/soulteary/preflight-kit v1.0.4
-	github.com/soulteary/procfind-kit v1.0.4
-	github.com/soulteary/secure-kit/v2 v2.1.8
-	github.com/soulteary/version-kit/v4 v4.0.10
+	github.com/soulteary/cli-kit v1.9.6
+	github.com/soulteary/docker-kit v1.0.5
+	github.com/soulteary/health-kit/v4 v4.0.14
+	github.com/soulteary/i18n-kit/v4 v4.0.12
+	github.com/soulteary/logger-kit/v3 v3.0.12
+	github.com/soulteary/metrics-kit/v3 v3.0.12
+	github.com/soulteary/preflight-kit v1.0.5
+	github.com/soulteary/procfind-kit v1.0.5
+	github.com/soulteary/secure-kit/v2 v2.1.9
+	github.com/soulteary/version-kit/v4 v4.0.11
 	go.yaml.in/yaml/v3 v3.0.6
 )
 
@@ -25,10 +25,10 @@ require (
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/pandatix/go-abnf v0.6.0 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect
-	github.com/prometheus/common v0.74.0 // indirect
+	github.com/prometheus/common v0.75.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/rs/zerolog v1.35.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect

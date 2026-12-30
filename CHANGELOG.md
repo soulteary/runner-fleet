@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.13] - 2026-12-30
+
+Update the ten shared Go kits used by the Manager and Runner. Use golangci-lint v2.16.0, refresh the Go reporting and release Actions, and align deployment examples with the default v1.9.13 Runner image.
+
+- `github.com/soulteary/cli-kit` · `v1.9.5` → `v1.9.6`
+- `github.com/soulteary/docker-kit` · `v1.0.4` → `v1.0.5`
+- `github.com/soulteary/health-kit/v4` · `v4.0.13` → `v4.0.14`
+- `github.com/soulteary/i18n-kit/v4` · `v4.0.11` → `v4.0.12`
+- `github.com/soulteary/logger-kit/v3` · `v3.0.11` → `v3.0.12`
+- `github.com/soulteary/metrics-kit/v3` · `v3.0.11` → `v3.0.12`
+- `github.com/soulteary/preflight-kit` · `v1.0.4` → `v1.0.5`
+- `github.com/soulteary/procfind-kit` · `v1.0.4` → `v1.0.5`
+- `github.com/soulteary/secure-kit/v2` · `v2.1.8` → `v2.1.9`
+- `github.com/soulteary/version-kit/v4` · `v4.0.10` → `v4.0.11`
+
 ## [1.9.12] - 2026-12-16
 
 Refresh the shared Go libraries used by the Manager and Runner. The default Runner image tag and deployment examples advance to v1.9.12. No API, configuration, credential format or persistent schema migration is introduced.
@@ -561,7 +576,8 @@ Initial release.
 - Self-heal and structured probes (error type, check/fix commands) for troubleshooting.
 - Optional Basic Auth, optional PAT-based verification against GitHub's runner list, and a multi-language UI.
 
-[Unreleased]: https://github.com/soulteary/runner-fleet/compare/v1.9.12...HEAD
+[Unreleased]: https://github.com/soulteary/runner-fleet/compare/v1.9.13...HEAD
+[1.9.13]: https://github.com/soulteary/runner-fleet/compare/v1.9.12...v1.9.13
 [1.9.12]: https://github.com/soulteary/runner-fleet/compare/v1.9.11...v1.9.12
 [1.9.11]: https://github.com/soulteary/runner-fleet/compare/v1.9.10...v1.9.11
 [1.9.10]: https://github.com/soulteary/runner-fleet/compare/v1.9.8...v1.9.10
